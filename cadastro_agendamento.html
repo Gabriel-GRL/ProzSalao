@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8"> <!-- Define a codificação -->
+    <meta name="author" content="Wanderley Lope Batista">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agendamento</title> <!-- Título da página -->
+
+    <link rel="stylesheet" href="css/salao.css"> <!-- Carrega o CSS -->
+    <script src="js/salao.js" defer></script> <!-- Carrega o JavaScript -->
+
+</head>
+
+<body>
+
+<h2>AGENDAMENTO</h2> <!-- Título -->
+
+<ul class="menu"> <!-- Menu -->
+    <li><a href="index.html">PÁGINA INICIAL</a></li> <!-- Link inicial -->
+</ul>
+
+<fieldset> <!-- Área do formulário -->
+    <legend><strong>DADOS DO AGENDAMENTO</strong></legend> <!-- Título do formulário -->
+
+    <form onsubmit="cadastrarAgendamento(); return false;"> <!-- Executa a função -->
+
+        <label for="nome"><strong>Nome do Cliente:</strong></label><br> <!-- Nome -->
+        <input type="text" id="nome" required><br><br> <!-- Campo nome -->
+
+        <label for="profissional"><strong>Profissional Preferido:</strong></label><br> <!-- Profissional -->
+        <select id="profissional"> <!-- Lista de profissionais -->
+            <option value="Carlos (Cabeleireiro)">Carlos (Cabeleireiro)</option>
+            <option value="Mariana (Cabeleireira)">Mariana (Cabeleireira)</option>
+            <option value="Roberto (Barbeiro)">Roberto (Barbeiro)</option>
+            <option value="Ana (Esteticista)">Ana (Esteticista)</option>
+            <option value="Indiferente">Indiferente</option>
+        </select><br><br>
+
+        <fieldset style="border: none; padding: 0; margin: 0 0 15px 0;">
+            <legend><strong>Sexo:</strong></legend> <!-- Perfil -->
+            <input type="radio" name="sexo" id="sexoMasculino" value="Masculino" required>
+            <label for="sexoMasculino">Masculino</label>
+            <input type="radio" name="sexo" id="sexoFeminino" value="Feminino">
+            <label for="sexoFeminino">Feminino</label>
+        </fieldset>
+
+        <fieldset style="border: none; padding: 0; margin: 0 0 15px 0;">
+            <legend><strong>Serviços Desejados:</strong></legend> <!-- Serviços -->
+            <input type="checkbox" class="serv" id="servCorte" value="Corte">
+            <label for="servCorte">Corte de Cabelo</label>
+            <input type="checkbox" class="serv" id="servBarba" value="Barba">
+            <label for="servBarba">Barba</label>
+            <input type="checkbox" class="serv" id="servColoracao" value="Coloração">
+            <label for="servColoracao">Coloração</label>
+            <input type="checkbox" class="serv" id="servEscova" value="Escova / Hidratação">
+            <label for="servEscova">Escova / Hidratação</label>
+            <input type="checkbox" class="serv" id="servManicure" value="Manicure">
+            <label for="servManicure">Manicure</label>
+        </fieldset>
+
+        <label for="data"><strong>Data do Atendimento:</strong></label><br> <!-- Data -->
+        <input type="date" id="data" required><br><br> <!-- Campo data -->
+
+        <label for="horario"><strong>Horário:</strong></label><br> <!-- Horário -->
+        <input type="time" id="horario" required><br><br> <!-- Campo horário -->
+
+        <input class="botao" type="submit" value="CONFIRMAR AGENDAMENTO"> <!-- Confirma -->
+
+    </form>
+</fieldset>
+
+<div id="resultado" style="margin-top: 20px; min-height: 50px;" role="status" aria-live="polite"></div> <!-- Área de resultado -->
+
+</body>
+</html>
